@@ -1,0 +1,48 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #fff9ec;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.store-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.store-card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.store-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.store-card .name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.store-card .addr {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.store-card .tags {
+    font-size: 13px;
+    color: #888;
+}

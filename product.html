@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>매장 상세보기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="padding: 20px;">
+
+    <div id="detail-container"></div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get("name");
+
+        const stores = [
+            {
+                name: "Sunny Boutique",
+                image: "https://picsum.photos/500/400?random=1",
+                address: "진주 중앙시장 근처",
+                tags: "러블리, 캐주얼, 20대 여성",
+                market: "jinju",
+                returnRate: 32
+            },
+            {
+                name: "Mint Closet",
+                image: "https://picsum.photos/500/400?random=2",
+                address: "진주 경상국립대 주변",
+                tags: "빈티지, 감성, 데일리",
+                market: "jinju",
+                returnRate: 12
+            },
+            {
+                name: "Seoul Modern Fit",
+                image: "https://picsum.photos/500/400?random=4",
+                address: "서울 홍대입구역",
+                tags: "모던, 심플, 트렌디",
+                market: "seoul",
+                returnRate: 44
+            },
+            {
+                name: "Busan Wave Closet",
+                image: "https://picsum.photos/500/400?random=5",
+                address: "부산 서면역",
+                tags: "영캐주얼, 데일리",
+                market: "busan",
+                returnRate: 24
+            }
+        ];
+
+        const store = stores.find(s => s.name === name);
+
+        let warning = "";
+        if (store.returnRate >= 30) {
+            warning = `
+                <p style="color:red; font-weight:bold; font-size:18px; margin-top:15px;">
+                    ⚠ 반품률이 높은 상품입니다!  
+                    매장에서 직접 피팅해보시는 것을 추천드립니다.
+                </p>
+            `;
+        }
+
+        document.getElementById("detail-container").innerHTML = `
+            <h1>${store.name}</h1>
+            <img src="${store.image}" style="width:100%; border-radius:12px;">
+            <p>${store.address}</p>
+            <p>${store.tags}</p>
+            <p><strong>반품률: ${store.returnRate}%</strong></p>
+            ${warning}
+        `;
+    </script>
+
+</body>
+</html>
